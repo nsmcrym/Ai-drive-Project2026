@@ -10,7 +10,16 @@ type GeminiResponse = {
     candidates?: Array<{ content?: { parts?: Array<{ text?: unknown; thought?: boolean }> } }>;
 };
 
-export async function generateAnswer(prompt: string): Promise<string> {
+export type GeminiMessage = {
+    role: 'user' | 'model';
+    parts: Array<{ text: string }>;
+};
+
+export function generateAnswer(prompt: string): Promise<string> {
+    return generateGeminiContent([{ role: 'user', parts: [{ text: prompt }] }]);
+}
+
+export async function generateGeminiContent(contents: GeminiMessage[]): Promise<string> {
     const apiKey = process.env.GEMINI_API_KEY?.trim();
     const model = process.env.GEMINI_MODEL?.trim().replace(/^models\//, '');
     if (!apiKey || !model || !/^[a-zA-Z0-9_.-]+$/.test(model)) {
@@ -30,7 +39,7 @@ export async function generateAnswer(prompt: string): Promise<string> {
                             text: '回答はプレーンテキストで書いてください。Markdown、HTML、LaTeXの書式は使わず、数式や単位は km² や「平方キロメートル」のようにそのまま読める形で表記してください。',
                         }],
                     },
-                    contents: [{ role: 'user', parts: [{ text: prompt }] }],
+                    contents,
                 }),
                 redirect: 'error',
                 signal,

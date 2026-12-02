@@ -2,6 +2,7 @@ import express, { Request, Response } from 'express';
 import path from 'path';
 import { pool } from './db';
 import { aiPageRouter, aiRouter } from './src/apps/ai/aiRouter';
+import { aiV2PageRouter, aiV2Router } from './src/apps/ai/v2/aiV2Router';
 import { todoPageRouter, todoRouter } from './src/apps/todo/todoRouter';
 import { todoPageRouterV2, todoRouterV2 } from './src/apps/todo/v2/todoRouter';
 
@@ -15,6 +16,7 @@ const appDirectory = path.basename(__dirname) === 'dist' ? path.dirname(__dirnam
 // ------------------------------
 // Expressの基本設定
 // ------------------------------
+app.use('/api/ai/v2', aiV2Router);
 app.use('/api/ai', aiRouter);
 app.use(express.urlencoded({ extended: true })); // フォームから送信されたデータを受け取れるようにする
 app.use(express.static(path.join(appDirectory, 'public'))); // CSSや画像などの静的ファイルを公開する
@@ -129,6 +131,7 @@ app.use('/todo', todoPageRouter);
 app.use('/api/v1/todos', todoRouter);
 app.use('/todo-v2', todoPageRouterV2);
 app.use('/api/v2/todos', todoRouterV2);
+app.use('/ai/v2', aiV2PageRouter);
 app.use('/ai', aiPageRouter);
 
 if (require.main === module) {
