@@ -1,9 +1,10 @@
-# AI質問アプリ 作業報告 下書き
+# AI質問アプリ 作業報告 
 
 - 作業確認日 2026年12月2日
 - 学籍番号・氏名 西道 隆馬
 - 開発ブランチ `feature/ai-app`。ローカルで確認した先頭コミットは `66304fb`。
 - Pull Request URL https://github.com/nsmcrym/Ai-drive-Project2026/pull/3
+- v2 https://github.com/nsmcrym/Ai-drive-Project2026/pull/5
 - デプロイコミット Preview `66304fb`（`feature/ai-app`）、Production `47e7a27`（`main`）
 - 対象環境 ローカル、保護付きVercel Preview、Vercel Production
 
