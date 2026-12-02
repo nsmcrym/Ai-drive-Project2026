@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI質問 V2</title>
+    <script src="/ai/v2/ai.js" defer></script>
+    <style>
+        main { max-width: 56rem; margin: 2rem auto; padding: 0 1rem; }
+        section { margin-block: 1.5rem; }
+        form { display: grid; justify-items: start; gap: .5rem; }
+        textarea { box-sizing: border-box; width: 100%; }
+        select { max-width: 100%; }
+        #turns p { white-space: pre-wrap; overflow-wrap: anywhere; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>AI質問 V2</h1>
+        <nav aria-label="関連ページ"><a href="/">トップ</a> · <a href="/ai">AI質問 V1</a></nav>
+        <section aria-labelledby="conversations-heading">
+            <h2 id="conversations-heading">会話</h2>
+            <form id="create-conversation">
+                <label for="conversation-title">新しい会話名（1〜50文字）</label>
+                <input id="conversation-title" required>
+                <button id="create-button" type="submit" disabled>会話を作成</button>
+            </form>
+            <p><label for="conversation-list">保存済みの会話</label>
+                <select id="conversation-list" disabled>
+                    <option value="">会話を選択</option>
+                </select>
+                <button id="refresh-conversations" type="button" disabled>一覧を更新</button>
+            </p>
+            <p id="conversation-status" role="status"></p>
+            <p id="conversation-error" role="alert"></p>
+        </section>
+        <section aria-labelledby="selected-conversation">
+            <h2 id="selected-conversation">会話を選択してください</h2>
+            <button id="refresh-turns" type="button" disabled>履歴を更新</button>
+            <p id="history-status" role="status"></p>
+            <p id="history-error" role="alert"></p>
+            <ol id="turns"></ol>
+            <form id="send-question">
+                <label for="question">質問（1〜2,000文字）</label>
+                <textarea id="question" rows="4" required></textarea>
+                <button id="send-button" type="submit" disabled>送信</button>
+            </form>
+            <p id="question-status" role="status"></p>
+            <p id="question-error" role="alert"></p>
+        </section>
+    </main>
+</body>
+</html>
