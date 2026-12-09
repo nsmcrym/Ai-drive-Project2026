@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= title %></title>
+    <script src="/socket.io/socket.io.js" defer></script>
+    <script src="/chat/chat.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1><%= title %></h1>
+        <p><a href="/">トップへ戻る</a></p>
+        <p id="chat-status" role="status">Socket.IOの接続を確認しています。</p>
+        <button id="chat-join" type="button" disabled>入室を再試行</button>
+        <form id="chat-form">
+            <fieldset id="chat-fields" disabled>
+                <legend>投稿</legend>
+                <p><label for="chat-username">ユーザー名（1〜30文字）</label>
+                    <input id="chat-username" required></p>
+                <p><label for="chat-comment">コメント（1〜500文字）</label>
+                    <textarea id="chat-comment" rows="3" required></textarea></p>
+                <button type="submit">送信</button>
+            </fieldset>
+        </form>
+        <p id="chat-error" role="alert"></p>
+        <h2>チャット履歴</h2>
+        <button id="chat-history-retry" type="button" disabled>履歴を更新</button>
+        <p id="chat-history-status" role="status"></p>
+        <ul id="chat-messages" aria-label="チャット履歴"></ul>
+    </main>
+</body>
+</html>
