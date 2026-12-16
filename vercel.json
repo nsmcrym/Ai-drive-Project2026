@@ -1,0 +1,25 @@
+{
+  "builds": [
+    {
+      "src": "index.ts",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": ["views/**", "public/**"]
+      }
+    },
+    {
+      "src": "api/chat-v2-socket.ts",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/chat-v2-socket/socket\\.io(?:/.*)?",
+      "dest": "/api/chat-v2-socket.ts"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.ts"
+    }
+  ]
+}
