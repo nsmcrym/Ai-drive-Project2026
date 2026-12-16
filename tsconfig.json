@@ -8,6 +8,7 @@
     "skipLibCheck": true
   },
   "include": [
-    "index.ts"
+    "index.ts",
+    "api/chat-v2-socket.ts"
   ]
 }

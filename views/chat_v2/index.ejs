@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>チャットルーム V2</title>
+    <script defer src="<%= socketPath %>/socket.io.js"></script>
+    <script type="module" src="/chat_v2/page.js"></script>
+</head>
+<body data-socket-path="<%= socketPath %>">
+    <h1>チャットルーム V2</h1>
+    <nav><a href="/">トップへ戻る</a> · <a href="/chat">全体チャット</a></nav>
+    <section id="lobby">
+    <h2>ルームを作成</h2>
+    <form id="create-room" novalidate>
+        <p><label>ルーム名 <input id="room-name" required></label></p>
+        <p><label>パスワード <input id="room-password" type="password" autocomplete="new-password" required></label></p>
+        <p><label>維持時間（1〜60分） <input id="room-duration" type="number" min="1" max="60" step="1" required></label></p>
+        <button type="submit">作成する</button>
+    </form>
+    <p id="create-status" role="status"></p>
+    <h2>開催中のルーム</h2>
+    <button id="refresh-rooms" type="button">一覧を更新</button>
+    <p id="list-status" role="status"></p>
+    <ul id="room-list"></ul>
+    <form id="join-room" hidden>
+        <p id="join-room-name"></p>
+        <label>ルームのパスワード <input id="join-password" type="password" required></label>
+        <button type="submit" disabled>入室する</button>
+    </form>
+    </section>
+    <p id="chat-status" role="status"></p>
+    <section id="conversation" hidden>
+        <h2 id="conversation-title"></h2>
+        <button id="leave-room" type="button">退出して一覧に戻る</button>
+        <ul id="messages"></ul>
+        <form id="send-message">
+            <p><label>ユーザー名 <input id="message-username" required></label></p>
+            <p><label>コメント <textarea id="message-comment" required></textarea></label></p>
+            <button type="submit">送信する</button>
+        </form>
+    </section>
+</body>
+</html>

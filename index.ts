@@ -6,6 +6,8 @@ import { aiPageRouter, aiRouter } from './src/apps/ai/aiRouter';
 import { aiV2PageRouter, aiV2Router } from './src/apps/ai/v2/aiV2Router';
 import { chatRouter } from './src/apps/chat/chatRouter';
 import { attachChatSocket } from './src/apps/chat/chatService';
+import { chatV2PageRouter, chatV2RoomRouter } from './src/apps/chat_v2/chatV2Router';
+import { attachChatV2Socket } from './src/apps/chat_v2/chatV2Socket';
 import { todoPageRouter, todoRouter } from './src/apps/todo/todoRouter';
 import { todoPageRouterV2, todoRouterV2 } from './src/apps/todo/v2/todoRouter';
 
@@ -135,6 +137,8 @@ app.use('/todo-v2', todoPageRouterV2);
 app.use('/api/v2/todos', todoRouterV2);
 app.use('/ai/v2', aiV2PageRouter);
 app.use('/ai', aiPageRouter);
+app.use('/chat/v2', chatV2PageRouter);
+app.use('/api/chat/v2/rooms', chatV2RoomRouter);
 app.use('/chat', chatRouter);
 
 if (require.main === module) {
@@ -143,7 +147,7 @@ if (require.main === module) {
         throw new Error('PORT は 1〜65535 の整数で指定してください。');
     }
     const httpServer = createServer(app);
-    attachChatSocket(httpServer);
+    attachChatV2Socket(attachChatSocket(httpServer));
     httpServer.listen(port, (): void => {
         console.log(`Server started: http://localhost:${port}`);
     });
