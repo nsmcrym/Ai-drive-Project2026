@@ -1,4 +1,4 @@
-export function createMessageList(list) {
+function createMessageList(list) {
     const rows = new Map();
     return {
         clear() {

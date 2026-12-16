@@ -1,6 +1,4 @@
-import { createMessageList } from './messages.js';
-
-export function setupChat(refreshRooms) {
+function setupChat(refreshRooms) {
     const lobby = document.querySelector('#lobby');
     const conversation = document.querySelector('#conversation');
     const joinForm = document.querySelector('#join-room');

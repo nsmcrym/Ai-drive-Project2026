@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>チャットルーム V2</title>
     <script defer src="<%= socketPath %>/socket.io.js"></script>
-    <script type="module" src="/chat_v2/page.js"></script>
+    <script defer src="/chat_v2/rooms.js"></script>
+    <script defer src="/chat_v2/messages.js"></script>
+    <script defer src="/chat_v2/chatSocket.js"></script>
+    <script defer src="/chat_v2/page.js"></script>
 </head>
 <body data-socket-path="<%= socketPath %>">
     <h1>チャットルーム V2</h1>

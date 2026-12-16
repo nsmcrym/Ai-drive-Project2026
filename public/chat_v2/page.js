@@ -1,6 +1,3 @@
-import { fetchRooms, postRoom } from './rooms.js';
-import { setupChat } from './chatSocket.js';
-
 const form = document.querySelector('#create-room');
 const nameInput = document.querySelector('#room-name');
 const passwordInput = document.querySelector('#room-password');
